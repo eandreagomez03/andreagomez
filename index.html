@@ -347,6 +347,36 @@ footer .sigf{font-family:var(--script);font-size:2rem;color:var(--cherry);line-h
 .ecard h3{font-size:clamp(1.6rem,2.6vw,2.2rem)}
 .ecard p{color:#3B2D2F}
 @media (max-width:820px){.edu{grid-template-columns:1fr}}
+/* honours board: stats, wax seals for MH, a cloud of outstanding grades */
+.honours{margin-top:10px;display:grid;gap:26px}
+.hstats{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.hstats > div{padding:18px 6px 16px;display:grid;gap:6px;justify-items:center;text-align:center}
+.hstats > div + div{border-left:1px solid var(--line)}
+.hn{font-family:var(--display);font-size:clamp(2.6rem,5vw,3.6rem);line-height:.9;color:var(--cherry);font-variant-numeric:tabular-nums}
+.hl2{font-size:.78rem;line-height:1.25;color:var(--muted);letter-spacing:.02em}
+.seals{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;justify-items:center;text-align:center}
+.seal{margin:0;display:grid;gap:10px;justify-items:center}
+.wax{position:relative;width:92px;height:92px;border-radius:50%;display:grid;place-content:center;justify-items:center;color:#FCE9EC;
+  background:radial-gradient(circle at 34% 28%,#D2485F 0%,#A3122E 46%,#6E0A1E 100%);
+  box-shadow:inset 0 -6px 12px rgba(0,0,0,.28),inset 0 5px 10px rgba(255,255,255,.18),0 12px 22px -12px rgba(110,10,30,.8);
+  transform:rotate(calc(-8deg + var(--i) * 7deg));transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.wax::before{content:"";position:absolute;inset:7px;border-radius:50%;border:1.5px dashed rgba(252,233,236,.55)}
+.wax::after{content:"";position:absolute;inset:-5px;border-radius:50%;background:radial-gradient(circle,#A3122E 55%,transparent 57%) 0 0/12px 12px;-webkit-mask:radial-gradient(circle,transparent 46px,#000 46.5px);mask:radial-gradient(circle,transparent 46px,#000 46.5px);opacity:.9;z-index:-1}
+.seal:hover .wax{transform:rotate(0) scale(1.06)}
+.mh{font-family:var(--display);font-size:1.75rem;font-weight:600;line-height:1;letter-spacing:.02em}
+.sg{font-size:.72rem;letter-spacing:.08em;opacity:.85;margin-top:3px}
+.seal figcaption{font-size:.84rem;line-height:1.25;max-width:15ch;color:var(--ink)}
+.hcloud{display:flex;flex-wrap:wrap;gap:10px 10px;justify-content:center;align-items:center}
+.hchip{display:inline-flex;align-items:baseline;gap:8px;padding:8px 14px 8px 16px;border-radius:999px;border:1px solid var(--line);background:#fff;font-size:calc(.86rem * var(--z));line-height:1.2;transition:background .25s,border-color .25s,transform .25s}
+.hchip b{font-family:var(--display);font-weight:500;font-size:1.3em;color:var(--cherry);font-variant-numeric:tabular-nums}
+.hchip:hover{background:var(--blush);border-color:var(--rose);transform:translateY(-2px)}
+.honours[data-reveal] .seal,.honours[data-reveal] .hchip{opacity:0;transform:translateY(12px);transition:opacity .6s calc(var(--i) * 70ms),transform .6s calc(var(--i) * 70ms) cubic-bezier(.2,.7,.2,1),background .25s,border-color .25s}
+.honours.in .seal,.honours.in .hchip{opacity:1;transform:none}
+.honours.in .hchip:hover{transform:translateY(-2px)}
+@media (max-width:520px){.wax{width:76px;height:76px}.wax::after{display:none}.mh{font-size:1.45rem}.seal figcaption{font-size:.78rem}.hl2{font-size:.72rem}.hstats > div{padding:14px 4px 12px}
+  .hcloud{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:stretch}.hchip{order:var(--o);flex-direction:column-reverse;justify-content:flex-end;align-items:flex-start;gap:4px;border-radius:16px;padding:11px 13px 12px;font-size:.8rem}.hchip b{font-size:1.75em;line-height:1}}
+@media (prefers-reduced-motion:reduce){.honours[data-reveal] .seal,.honours[data-reveal] .hchip{opacity:1;transform:none}}
+
 /* reels */
 .reels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:22px;max-width:720px}
 .reel{border-radius:18px;overflow:hidden;background:#fff;border:1px solid var(--line)}
@@ -613,21 +643,28 @@ img{height:auto}
         <p class="yr"><span class="en">Sep 2021 to Jun 2026</span><span class="es">sep 2021 a jun 2026</span></p>
         <h3><span class="en">Double Degree in Law and Business Administration</span><span class="es">Doble Grado en Derecho y Administración y Dirección de Empresas</span></h3>
         <p><span class="en">University of Granada. A legal and business background with an international outlook and a focus on economic and business analysis.</span><span class="es">Universidad de Granada. Formación jurídica y empresarial, con proyección internacional y orientación al análisis económico-empresarial.</span></p>
-        <p class="ghead"><span class="en">Highlights</span><span class="es">Destacados</span></p>
-        <ul class="grades">
-          <li><b><span class="en">9.9</span><span class="es">9,9</span></b><span><span class="en">Final degree project (ARILVITAS)</span><span class="es">Trabajo Fin de Grado (ARILVITAS)</span></span></li>
-          <li><b>MH</b><span><span class="en">Honours (Matrícula de Honor) in Strategic Management II</span><span class="es">Matrícula de Honor en Dirección Estratégica de la Empresa II</span></span></li>
-          <li><b>MH</b><span><span class="en">Honours (Matrícula de Honor) in Fundamentals of Business Administration</span><span class="es">Matrícula de Honor en Fundamentos de Dirección y Administración de Empresas</span></span></li>
-          <li><b>MH</b><span><span class="en">Honours (Matrícula de Honor) in Private International Law</span><span class="es">Matrícula de Honor en Derecho Internacional Privado</span></span></li>
-          <li><b><span class="en">9.7</span><span class="es">9,7</span></b><span><span class="en">Strategic Management I</span><span class="es">Dirección Estratégica de la Empresa I</span></span></li>
-          <li><b><span class="en">9.6</span><span class="es">9,6</span></b><span><span class="en">General Accounting</span><span class="es">Contabilidad General</span></span></li>
-          <li><b><span class="en">9.5</span><span class="es">9,5</span></b><span><span class="en">Business Creation</span><span class="es">Creación de Empresas</span></span></li>
-          <li><b><span class="en">9.2</span><span class="es">9,2</span></b><span><span class="en">Procedural Law I</span><span class="es">Derecho Procesal I</span></span></li>
-          <li><b><span class="en">9.2</span><span class="es">9,2</span></b><span><span class="en">Spanish Economy</span><span class="es">Economía Española</span></span></li>
-          <li><b><span class="en">9.0</span><span class="es">9,0</span></b><span><span class="en">Criminal Law I</span><span class="es">Derecho Penal I</span></span></li>
-          <li><b><span class="en">9.0</span><span class="es">9,0</span></b><span><span class="en">Human Rights, Equality and Protection Systems</span><span class="es">Derechos Humanos, Igualdad y Sistemas de Protección</span></span></li>
-          <li><b><span class="en">9.0</span><span class="es">9,0</span></b><span><span class="en">Legal Theory</span><span class="es">Teoría del Derecho</span></span></li>
-        </ul>
+        <div class="honours" data-reveal>
+          <div class="hstats">
+            <div><span class="hn score" data-count="3">3</span><span class="hl2"><span class="en">Honours<br>(Matrícula de Honor)</span><span class="es">Matrículas<br>de Honor</span></span></div>
+            <div><span class="hn score" data-count="8">8</span><span class="hl2"><span class="en">Outstanding<br>grades (9+)</span><span class="es">Sobresalientes</span></span></div>
+            <div><span class="hn"><span class="en">9.9</span><span class="es">9,9</span></span><span class="hl2"><span class="en">Final degree<br>project</span><span class="es">Trabajo<br>Fin de Grado</span></span></div>
+          </div>
+          <div class="seals">
+            <figure class="seal" style="--i:0"><span class="wax"><span class="mh">MH</span><span class="sg"><span class="en">9.3</span><span class="es">9,3</span></span></span><figcaption><span class="en">Fundamentals of Business Administration</span><span class="es">Fundamentos de Dirección de Empresas</span></figcaption></figure>
+            <figure class="seal" style="--i:1"><span class="wax"><span class="mh">MH</span><span class="sg"><span class="en">9.3</span><span class="es">9,3</span></span></span><figcaption><span class="en">Strategic Management II</span><span class="es">Dirección Estratégica II</span></figcaption></figure>
+            <figure class="seal" style="--i:2"><span class="wax"><span class="mh">MH</span><span class="sg"><span class="en">9.6</span><span class="es">9,6</span></span></span><figcaption><span class="en">Private International Law</span><span class="es">Derecho Internacional Privado</span></figcaption></figure>
+          </div>
+          <div class="hcloud">
+            <span class="hchip" style="--i:0;--z:1.22;--o:0"><span class="en">Strategic Management I</span><span class="es">Dirección Estratégica I</span><b><span class="en">9.7</span><span class="es">9,7</span></b></span>
+            <span class="hchip" style="--i:1;--z:0.94;--o:5"><span class="en">Criminal Law I</span><span class="es">Derecho Penal I</span><b><span class="en">9.0</span><span class="es">9,0</span></b></span>
+            <span class="hchip" style="--i:2;--z:1.16;--o:1"><span class="en">General Accounting</span><span class="es">Contabilidad General</span><b><span class="en">9.6</span><span class="es">9,6</span></b></span>
+            <span class="hchip" style="--i:3;--z:1.0;--o:3"><span class="en">Procedural Law I</span><span class="es">Derecho Procesal I</span><b><span class="en">9.2</span><span class="es">9,2</span></b></span>
+            <span class="hchip" style="--i:4;--z:0.94;--o:6"><span class="en">Human Rights, Equality and Protection Systems</span><span class="es">Derechos Humanos e Igualdad</span><b><span class="en">9.0</span><span class="es">9,0</span></b></span>
+            <span class="hchip" style="--i:5;--z:1.1;--o:2"><span class="en">Business Creation</span><span class="es">Creación de Empresas</span><b><span class="en">9.5</span><span class="es">9,5</span></b></span>
+            <span class="hchip" style="--i:6;--z:0.94;--o:7"><span class="en">Legal Theory</span><span class="es">Teoría del Derecho</span><b><span class="en">9.0</span><span class="es">9,0</span></b></span>
+            <span class="hchip" style="--i:7;--z:1.0;--o:4"><span class="en">Spanish Economy</span><span class="es">Economía Española</span><b><span class="en">9.2</span><span class="es">9,2</span></b></span>
+          </div>
+        </div>
       </article>
       <article class="ecard">
         <div class="lg"><img src="assets/img/galway-logo.png" alt="University of Galway" loading="lazy"></div>
@@ -1085,6 +1122,8 @@ img{height:auto}
   }
   var io = new IntersectionObserver(function(en){ en.forEach(function(x){ if(x.isIntersecting){ io.unobserve(x.target); countUp(x.target); } }); }, {threshold:.6});
   $$('.score[data-count]').forEach(function(el){ io.observe(el); });
+  var hio = new IntersectionObserver(function(en){ en.forEach(function(x){ if(x.isIntersecting){ hio.unobserve(x.target); x.target.classList.add('in'); } }); }, {threshold:.2});
+  $$('.honours[data-reveal]').forEach(function(el){ hio.observe(el); });
 
   /* filters */
   var chips = $$('[data-filter]');
