@@ -347,50 +347,13 @@ footer .sigf{font-family:var(--script);font-size:2rem;color:var(--cherry);line-h
 .ecard h3{font-size:clamp(1.6rem,2.6vw,2.2rem)}
 .ecard p{color:#3B2D2F}
 @media (max-width:820px){.edu{grid-template-columns:1fr}}
-/* honours board: stats, wax seals for MH, a cloud of outstanding grades */
-.honours{margin-top:10px;display:grid;gap:26px}
-.hstats{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.hstats > div{padding:18px 6px 16px;display:grid;gap:6px;justify-items:center;text-align:center}
-.hstats > div + div{border-left:1px solid var(--line)}
-.hn{font-family:var(--display);font-size:clamp(2.6rem,5vw,3.6rem);line-height:.9;color:var(--cherry);font-variant-numeric:tabular-nums}
-.hl2{font-size:.78rem;line-height:1.25;color:var(--muted);letter-spacing:.02em}
-.seals{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;justify-items:center;text-align:center}
-.seal{margin:0;display:grid;gap:10px;justify-items:center}
-.wax{position:relative;width:92px;height:92px;border-radius:50%;display:grid;place-content:center;justify-items:center;color:#FCE9EC;
-  background:radial-gradient(circle at 34% 28%,#D2485F 0%,#A3122E 46%,#6E0A1E 100%);
-  box-shadow:inset 0 -6px 12px rgba(0,0,0,.28),inset 0 5px 10px rgba(255,255,255,.18),0 12px 22px -12px rgba(110,10,30,.8);
-  transform:rotate(calc(-8deg + var(--i) * 7deg));transition:transform .5s cubic-bezier(.2,.7,.2,1)}
-.wax::before{content:"";position:absolute;inset:7px;border-radius:50%;border:1.5px dashed rgba(252,233,236,.55)}
-.wax::after{content:"";position:absolute;inset:-5px;border-radius:50%;background:radial-gradient(circle,#A3122E 55%,transparent 57%) 0 0/12px 12px;-webkit-mask:radial-gradient(circle,transparent 46px,#000 46.5px);mask:radial-gradient(circle,transparent 46px,#000 46.5px);opacity:.9;z-index:-1}
-.seal:hover .wax{transform:rotate(0) scale(1.06)}
-.mh{font-family:var(--display);font-size:1.75rem;font-weight:600;line-height:1;letter-spacing:.02em}
-.sg{font-size:.72rem;letter-spacing:.08em;opacity:.85;margin-top:3px}
-.seal figcaption{font-size:.84rem;line-height:1.25;max-width:15ch;color:var(--ink)}
-.honours[data-reveal] .seal{opacity:0;transform:translateY(12px);transition:opacity .6s calc(var(--i) * 90ms),transform .6s calc(var(--i) * 90ms) cubic-bezier(.2,.7,.2,1)}
-.honours.in .seal{opacity:1;transform:none}
-.hn small{font-size:.55em;margin-left:2px}
-.hn.top{white-space:nowrap;font-size:clamp(2.1rem,4vw,3rem);line-height:1.05}
-.pzone::after{content:"top 10 %";position:absolute;top:-20px;right:0;font-size:.68rem;font-weight:600;letter-spacing:.06em;color:var(--cherry);white-space:nowrap}
-.pstrip{display:grid;gap:12px;padding:22px 20px 18px;border-radius:18px;background:linear-gradient(180deg,#fff,var(--porcelain));border:1px solid var(--line)}
-.pq{font-family:var(--display);font-size:clamp(1.35rem,2.4vw,1.75rem);line-height:1.2;text-align:center}
-.pq em{font-style:italic;color:var(--cherry)}
-.ptrack{position:relative;height:96px;margin:18px 6px 0}
-.pline{position:absolute;left:0;right:0;top:50%;height:2px;margin-top:-1px;background:linear-gradient(90deg,var(--line),var(--rose))}
-.pzone{position:absolute;left:90%;right:-6px;top:4px;bottom:4px;border-radius:12px;background:var(--blush)}
-.pdot{position:absolute;left:var(--x,95%);top:calc(50% + var(--y,0px));width:13px;height:13px;margin:-6.5px 0 0 -6.5px;border-radius:50%;border:2px solid #fff;background:var(--cherry);padding:0;cursor:pointer;box-shadow:0 3px 8px -3px rgba(110,10,30,.7);
-  transition:left 1.1s calc(var(--i) * 60ms) cubic-bezier(.2,.7,.1,1),top 1.1s calc(var(--i) * 60ms) cubic-bezier(.2,.7,.1,1),transform .2s;z-index:1}
-.pdot:hover,.pdot:focus-visible{transform:scale(1.35);z-index:3}
-.honours[data-reveal]:not(.in) .pdot{left:0!important;top:50%!important}
-.tip{position:absolute;bottom:calc(100% + 10px);right:-10px;width:max-content;max-width:200px;padding:8px 11px;border-radius:10px;background:var(--ink);color:#fff;font-size:.78rem;line-height:1.3;text-align:left;opacity:0;transform:translateY(4px);pointer-events:none;transition:opacity .2s,transform .2s;display:grid;gap:2px}
-.tip b{font-weight:500;color:var(--rose)}
-.pdot:hover .tip,.pdot:focus .tip{opacity:1;transform:none}
-.paxis{position:relative;height:16px;margin:0 6px;font-size:.72rem;color:var(--muted);font-variant-numeric:tabular-nums}
-.paxis span{position:absolute;left:0;transform:translateX(-50%)}
-.paxis span:first-child{transform:none}
-.paxis span:last-child{transform:translateX(-100%)}
-.pcap{font-size:.78rem;color:var(--muted);text-align:center;max-width:46ch;margin:0 auto}
-@media (max-width:520px){.wax{width:76px;height:76px}.wax::after{display:none}.mh{font-size:1.45rem}.seal figcaption{font-size:.78rem}.hl2{font-size:.72rem}.hstats > div{padding:14px 4px 12px}.pstrip{padding:18px 12px 16px}.paxis span:nth-child(3){display:none}}
-@media (prefers-reduced-motion:reduce){.honours[data-reveal] .seal{opacity:1;transform:none}}
+/* headline stat in the UGR card */
+.topstat{display:flex;align-items:center;gap:18px;padding:18px 20px;border-radius:18px;background:linear-gradient(120deg,var(--blush),#fff 75%);border:1px solid var(--line)}
+.tsn{font-family:var(--display);font-size:clamp(2.6rem,5vw,3.4rem);line-height:.9;color:var(--cherry);white-space:nowrap}
+.tsn small{font-size:.55em;margin-left:2px}
+.topstat p{font-size:1rem;line-height:1.35;color:var(--ink)}
+.topstat b{font-weight:600}
+@media (max-width:520px){.topstat{flex-direction:column;align-items:flex-start;gap:8px}}
 
 /* reels */
 .reels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:22px;max-width:720px}
@@ -658,6 +621,22 @@ img{height:auto}
         <p class="yr"><span class="en">Sep 2021 to Jun 2026</span><span class="es">sep 2021 a jun 2026</span></p>
         <h3><span class="en">Double Degree in Law and Business Administration</span><span class="es">Doble Grado en Derecho y Administración y Dirección de Empresas</span></h3>
         <p><span class="en">University of Granada. A legal and business background with an international outlook and a focus on economic and business analysis.</span><span class="es">Universidad de Granada. Formación jurídica y empresarial, con proyección internacional y orientación al análisis económico-empresarial.</span></p>
+        <div class="topstat"><span class="tsn">Top 10<small>%</small></span><p><span class="en">of my class in <b>9 subjects</b>, with <b>3 Honours</b> (Matrícula de Honor)</span><span class="es">de mi clase en <b>9 asignaturas</b>, con <b>3 Matrículas de Honor</b></span></p></div>
+        <p class="ghead"><span class="en">Highlights</span><span class="es">Destacados</span></p>
+        <ul class="grades">
+          <li><b><span class="en">9.9</span><span class="es">9,9</span></b><span><span class="en">Final degree project (ARILVITAS)</span><span class="es">Trabajo Fin de Grado (ARILVITAS)</span></span></li>
+          <li><b>MH</b><span><span class="en">Honours (Matrícula de Honor) in Fundamentals of Business Administration</span><span class="es">Matrícula de Honor en Fundamentos de Dirección y Administración de Empresas</span></span></li>
+          <li><b>MH</b><span><span class="en">Honours (Matrícula de Honor) in Strategic Management II</span><span class="es">Matrícula de Honor en Dirección Estratégica de la Empresa II</span></span></li>
+          <li><b>MH</b><span><span class="en">Honours (Matrícula de Honor) in Private International Law</span><span class="es">Matrícula de Honor en Derecho Internacional Privado</span></span></li>
+          <li><b><span class="en">9.7</span><span class="es">9,7</span></b><span><span class="en">Strategic Management I</span><span class="es">Dirección Estratégica de la Empresa I</span></span></li>
+          <li><b><span class="en">9.6</span><span class="es">9,6</span></b><span><span class="en">General Accounting</span><span class="es">Contabilidad General</span></span></li>
+          <li><b><span class="en">9.5</span><span class="es">9,5</span></b><span><span class="en">Business Creation</span><span class="es">Creación de Empresas</span></span></li>
+          <li><b><span class="en">9.2</span><span class="es">9,2</span></b><span><span class="en">Procedural Law I</span><span class="es">Derecho Procesal I</span></span></li>
+          <li><b><span class="en">9.2</span><span class="es">9,2</span></b><span><span class="en">Spanish Economy</span><span class="es">Economía Española</span></span></li>
+          <li><b><span class="en">9.0</span><span class="es">9,0</span></b><span><span class="en">Criminal Law I</span><span class="es">Derecho Penal I</span></span></li>
+          <li><b><span class="en">9.0</span><span class="es">9,0</span></b><span><span class="en">Human Rights, Equality and Protection Systems</span><span class="es">Derechos Humanos, Igualdad y Sistemas de Protección</span></span></li>
+          <li><b><span class="en">9.0</span><span class="es">9,0</span></b><span><span class="en">Legal Theory</span><span class="es">Teoría del Derecho</span></span></li>
+        </ul>
       </article>
       <article class="ecard">
         <div class="lg"><img src="assets/img/galway-logo.png" alt="University of Galway" loading="lazy"></div>
@@ -1115,22 +1094,6 @@ img{height:auto}
   }
   var io = new IntersectionObserver(function(en){ en.forEach(function(x){ if(x.isIntersecting){ io.unobserve(x.target); countUp(x.target); } }); }, {threshold:.6});
   $$('.score[data-count]').forEach(function(el){ io.observe(el); });
-  var hio = new IntersectionObserver(function(en){ en.forEach(function(x){ if(x.isIntersecting){ hio.unobserve(x.target); x.target.classList.add('in'); } }); }, {threshold:.2});
-  $$('.honours[data-reveal]').forEach(function(el){ hio.observe(el); });
-  /* percentile strip: place dots, stacking the ones that would overlap */
-  function swarm(){
-    $$('.ptrack').forEach(function(t){
-      var w = t.clientWidth, d = 15, placed = [];
-      $$('.pdot', t).sort(function(a,b){ return a.dataset.p - b.dataset.p; }).forEach(function(b){
-        var x = +b.dataset.p / 100 * w, r = 0, rows = [0,-1,1,-2,2,-3,3];
-        for(var k = 0; k < rows.length; k++){ r = rows[k]; if(!placed.some(function(q){ return q.r === r && Math.abs(q.x - x) < d; })) break; }
-        placed.push({x:x, r:r});
-        b.style.setProperty('--x', (+b.dataset.p) + '%'); b.style.setProperty('--y', (r * 14) + 'px');
-      });
-    });
-  }
-  swarm(); window.addEventListener('resize', swarm);
-
   /* filters */
   var chips = $$('[data-filter]');
   chips.forEach(function(c){ c.addEventListener('click', function(){
