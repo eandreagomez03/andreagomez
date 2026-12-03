@@ -366,16 +366,31 @@ footer .sigf{font-family:var(--script);font-size:2rem;color:var(--cherry);line-h
 .mh{font-family:var(--display);font-size:1.75rem;font-weight:600;line-height:1;letter-spacing:.02em}
 .sg{font-size:.72rem;letter-spacing:.08em;opacity:.85;margin-top:3px}
 .seal figcaption{font-size:.84rem;line-height:1.25;max-width:15ch;color:var(--ink)}
-.hcloud{display:flex;flex-wrap:wrap;gap:10px 10px;justify-content:center;align-items:center}
-.hchip{display:inline-flex;align-items:baseline;gap:8px;padding:8px 14px 8px 16px;border-radius:999px;border:1px solid var(--line);background:#fff;font-size:calc(.86rem * var(--z));line-height:1.2;transition:background .25s,border-color .25s,transform .25s}
-.hchip b{font-family:var(--display);font-weight:500;font-size:1.3em;color:var(--cherry);font-variant-numeric:tabular-nums}
-.hchip:hover{background:var(--blush);border-color:var(--rose);transform:translateY(-2px)}
-.honours[data-reveal] .seal,.honours[data-reveal] .hchip{opacity:0;transform:translateY(12px);transition:opacity .6s calc(var(--i) * 70ms),transform .6s calc(var(--i) * 70ms) cubic-bezier(.2,.7,.2,1),background .25s,border-color .25s}
-.honours.in .seal,.honours.in .hchip{opacity:1;transform:none}
-.honours.in .hchip:hover{transform:translateY(-2px)}
-@media (max-width:520px){.wax{width:76px;height:76px}.wax::after{display:none}.mh{font-size:1.45rem}.seal figcaption{font-size:.78rem}.hl2{font-size:.72rem}.hstats > div{padding:14px 4px 12px}
-  .hcloud{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:stretch}.hchip{order:var(--o);flex-direction:column-reverse;justify-content:flex-end;align-items:flex-start;gap:4px;border-radius:16px;padding:11px 13px 12px;font-size:.8rem}.hchip b{font-size:1.75em;line-height:1}}
-@media (prefers-reduced-motion:reduce){.honours[data-reveal] .seal,.honours[data-reveal] .hchip{opacity:1;transform:none}}
+.honours[data-reveal] .seal{opacity:0;transform:translateY(12px);transition:opacity .6s calc(var(--i) * 90ms),transform .6s calc(var(--i) * 90ms) cubic-bezier(.2,.7,.2,1)}
+.honours.in .seal{opacity:1;transform:none}
+.hn small{font-size:.55em;margin-left:2px}
+.hn.top{white-space:nowrap;font-size:clamp(2.1rem,4vw,3rem);line-height:1.05}
+.pzone::after{content:"top 10 %";position:absolute;top:-20px;right:0;font-size:.68rem;font-weight:600;letter-spacing:.06em;color:var(--cherry);white-space:nowrap}
+.pstrip{display:grid;gap:12px;padding:22px 20px 18px;border-radius:18px;background:linear-gradient(180deg,#fff,var(--porcelain));border:1px solid var(--line)}
+.pq{font-family:var(--display);font-size:clamp(1.35rem,2.4vw,1.75rem);line-height:1.2;text-align:center}
+.pq em{font-style:italic;color:var(--cherry)}
+.ptrack{position:relative;height:96px;margin:18px 6px 0}
+.pline{position:absolute;left:0;right:0;top:50%;height:2px;margin-top:-1px;background:linear-gradient(90deg,var(--line),var(--rose))}
+.pzone{position:absolute;left:90%;right:-6px;top:4px;bottom:4px;border-radius:12px;background:var(--blush)}
+.pdot{position:absolute;left:var(--x,95%);top:calc(50% + var(--y,0px));width:13px;height:13px;margin:-6.5px 0 0 -6.5px;border-radius:50%;border:2px solid #fff;background:var(--cherry);padding:0;cursor:pointer;box-shadow:0 3px 8px -3px rgba(110,10,30,.7);
+  transition:left 1.1s calc(var(--i) * 60ms) cubic-bezier(.2,.7,.1,1),top 1.1s calc(var(--i) * 60ms) cubic-bezier(.2,.7,.1,1),transform .2s;z-index:1}
+.pdot:hover,.pdot:focus-visible{transform:scale(1.35);z-index:3}
+.honours[data-reveal]:not(.in) .pdot{left:0!important;top:50%!important}
+.tip{position:absolute;bottom:calc(100% + 10px);right:-10px;width:max-content;max-width:200px;padding:8px 11px;border-radius:10px;background:var(--ink);color:#fff;font-size:.78rem;line-height:1.3;text-align:left;opacity:0;transform:translateY(4px);pointer-events:none;transition:opacity .2s,transform .2s;display:grid;gap:2px}
+.tip b{font-weight:500;color:var(--rose)}
+.pdot:hover .tip,.pdot:focus .tip{opacity:1;transform:none}
+.paxis{position:relative;height:16px;margin:0 6px;font-size:.72rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.paxis span{position:absolute;left:0;transform:translateX(-50%)}
+.paxis span:first-child{transform:none}
+.paxis span:last-child{transform:translateX(-100%)}
+.pcap{font-size:.78rem;color:var(--muted);text-align:center;max-width:46ch;margin:0 auto}
+@media (max-width:520px){.wax{width:76px;height:76px}.wax::after{display:none}.mh{font-size:1.45rem}.seal figcaption{font-size:.78rem}.hl2{font-size:.72rem}.hstats > div{padding:14px 4px 12px}.pstrip{padding:18px 12px 16px}.paxis span:nth-child(3){display:none}}
+@media (prefers-reduced-motion:reduce){.honours[data-reveal] .seal{opacity:1;transform:none}}
 
 /* reels */
 .reels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:22px;max-width:720px}
@@ -646,7 +661,7 @@ img{height:auto}
         <div class="honours" data-reveal>
           <div class="hstats">
             <div><span class="hn score" data-count="3">3</span><span class="hl2"><span class="en">Honours<br>(Matrícula de Honor)</span><span class="es">Matrículas<br>de Honor</span></span></div>
-            <div><span class="hn score" data-count="8">8</span><span class="hl2"><span class="en">Outstanding<br>grades (9+)</span><span class="es">Sobresalientes</span></span></div>
+            <div><span class="hn top">Top&nbsp;1<small>%</small></span><span class="hl2"><span class="en">of my class in Fundamentals of Business Administration</span><span class="es">de mi clase en Fundamentos de Dirección de Empresas</span></span></div>
             <div><span class="hn"><span class="en">9.9</span><span class="es">9,9</span></span><span class="hl2"><span class="en">Final degree<br>project</span><span class="es">Trabajo<br>Fin de Grado</span></span></div>
           </div>
           <div class="seals">
@@ -654,16 +669,24 @@ img{height:auto}
             <figure class="seal" style="--i:1"><span class="wax"><span class="mh">MH</span><span class="sg"><span class="en">9.3</span><span class="es">9,3</span></span></span><figcaption><span class="en">Strategic Management II</span><span class="es">Dirección Estratégica II</span></figcaption></figure>
             <figure class="seal" style="--i:2"><span class="wax"><span class="mh">MH</span><span class="sg"><span class="en">9.6</span><span class="es">9,6</span></span></span><figcaption><span class="en">Private International Law</span><span class="es">Derecho Internacional Privado</span></figcaption></figure>
           </div>
-          <div class="hcloud">
-            <span class="hchip" style="--i:0;--z:1.22;--o:0"><span class="en">Strategic Management I</span><span class="es">Dirección Estratégica I</span><b><span class="en">9.7</span><span class="es">9,7</span></b></span>
-            <span class="hchip" style="--i:1;--z:0.94;--o:5"><span class="en">Criminal Law I</span><span class="es">Derecho Penal I</span><b><span class="en">9.0</span><span class="es">9,0</span></b></span>
-            <span class="hchip" style="--i:2;--z:1.16;--o:1"><span class="en">General Accounting</span><span class="es">Contabilidad General</span><b><span class="en">9.6</span><span class="es">9,6</span></b></span>
-            <span class="hchip" style="--i:3;--z:1.0;--o:3"><span class="en">Procedural Law I</span><span class="es">Derecho Procesal I</span><b><span class="en">9.2</span><span class="es">9,2</span></b></span>
-            <span class="hchip" style="--i:4;--z:0.94;--o:6"><span class="en">Human Rights, Equality and Protection Systems</span><span class="es">Derechos Humanos e Igualdad</span><b><span class="en">9.0</span><span class="es">9,0</span></b></span>
-            <span class="hchip" style="--i:5;--z:1.1;--o:2"><span class="en">Business Creation</span><span class="es">Creación de Empresas</span><b><span class="en">9.5</span><span class="es">9,5</span></b></span>
-            <span class="hchip" style="--i:6;--z:0.94;--o:7"><span class="en">Legal Theory</span><span class="es">Teoría del Derecho</span><b><span class="en">9.0</span><span class="es">9,0</span></b></span>
-            <span class="hchip" style="--i:7;--z:1.0;--o:4"><span class="en">Spanish Economy</span><span class="es">Economía Española</span><b><span class="en">9.2</span><span class="es">9,2</span></b></span>
+          <div class="pstrip">
+          <p class="pq"><span class="en">In <em>9 subjects</em>, above <em>90%</em> of my class</span><span class="es">En <em>9 asignaturas</em>, por encima del <em>90&nbsp;%</em> de mi clase</span></p>
+          <div class="ptrack" aria-label="Percentiles">
+            <span class="pzone"></span>
+            <span class="pline"></span>
+              <button type="button" class="pdot" data-p="99.3" style="--i:0"><span class="tip"><span class="en">Fundamentals of Business Administration</span><span class="es">Fundamentos de Dirección de Empresas</span><b><span class="en">Percentile 99.3</span><span class="es">Percentil 99,3</span></b></span></button>
+              <button type="button" class="pdot" data-p="95.0" style="--i:1"><span class="tip"><span class="en">Procedural Law I</span><span class="es">Derecho Procesal I</span><b><span class="en">Percentile 95.0</span><span class="es">Percentil 95,0</span></b></span></button>
+              <button type="button" class="pdot" data-p="94.8" style="--i:2"><span class="tip"><span class="en">Civil Law I</span><span class="es">Derecho Civil I</span><b><span class="en">Percentile 94.8</span><span class="es">Percentil 94,8</span></b></span></button>
+              <button type="button" class="pdot" data-p="92.0" style="--i:3"><span class="tip"><span class="en">Private International Law</span><span class="es">Derecho Internacional Privado</span><b><span class="en">Percentile 92.0</span><span class="es">Percentil 92,0</span></b></span></button>
+              <button type="button" class="pdot" data-p="91.9" style="--i:4"><span class="tip"><span class="en">Analysis of Financial Operations</span><span class="es">Análisis de Operaciones Financieras</span><b><span class="en">Percentile 91.9</span><span class="es">Percentil 91,9</span></b></span></button>
+              <button type="button" class="pdot" data-p="91.1" style="--i:5"><span class="tip"><span class="en">Strategic Management II</span><span class="es">Dirección Estratégica II</span><b><span class="en">Percentile 91.1</span><span class="es">Percentil 91,1</span></b></span></button>
+              <button type="button" class="pdot" data-p="91.0" style="--i:6"><span class="tip"><span class="en">Strategic Management I</span><span class="es">Dirección Estratégica I</span><b><span class="en">Percentile 91.0</span><span class="es">Percentil 91,0</span></b></span></button>
+              <button type="button" class="pdot" data-p="90.6" style="--i:7"><span class="tip"><span class="en">General Accounting</span><span class="es">Contabilidad General</span><b><span class="en">Percentile 90.6</span><span class="es">Percentil 90,6</span></b></span></button>
+              <button type="button" class="pdot" data-p="90.2" style="--i:8"><span class="tip"><span class="en">Business Creation</span><span class="es">Creación de Empresas</span><b><span class="en">Percentile 90.2</span><span class="es">Percentil 90,2</span></b></span></button>
           </div>
+          <div class="paxis"><span>0</span><span style="left:50%">50</span><span style="left:90%">90</span><span style="left:100%">100</span></div>
+          <p class="pcap"><span class="en">Each dot is a subject. The percentile compares my grade with everyone who took it that year.</span><span class="es">Cada punto es una asignatura. El percentil compara mi nota con la de todos los que la cursaron ese año.</span></p>
+        </div>
         </div>
       </article>
       <article class="ecard">
@@ -1124,6 +1147,19 @@ img{height:auto}
   $$('.score[data-count]').forEach(function(el){ io.observe(el); });
   var hio = new IntersectionObserver(function(en){ en.forEach(function(x){ if(x.isIntersecting){ hio.unobserve(x.target); x.target.classList.add('in'); } }); }, {threshold:.2});
   $$('.honours[data-reveal]').forEach(function(el){ hio.observe(el); });
+  /* percentile strip: place dots, stacking the ones that would overlap */
+  function swarm(){
+    $$('.ptrack').forEach(function(t){
+      var w = t.clientWidth, d = 15, placed = [];
+      $$('.pdot', t).sort(function(a,b){ return a.dataset.p - b.dataset.p; }).forEach(function(b){
+        var x = +b.dataset.p / 100 * w, r = 0, rows = [0,-1,1,-2,2,-3,3];
+        for(var k = 0; k < rows.length; k++){ r = rows[k]; if(!placed.some(function(q){ return q.r === r && Math.abs(q.x - x) < d; })) break; }
+        placed.push({x:x, r:r});
+        b.style.setProperty('--x', (+b.dataset.p) + '%'); b.style.setProperty('--y', (r * 14) + 'px');
+      });
+    });
+  }
+  swarm(); window.addEventListener('resize', swarm);
 
   /* filters */
   var chips = $$('[data-filter]');
