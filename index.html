@@ -239,6 +239,9 @@ header.top.scrolled{border-bottom-color:var(--line)}
 .ccard .iss{font-size:.82rem;color:var(--muted)}
 .ccard h3{font-size:1.35rem}
 .ccard .open{font-size:.85rem;color:var(--cherry);margin-top:6px}
+.akpics{position:relative;display:block}
+.akcert{position:absolute;right:-10px;bottom:-4px;width:36%;height:auto;border-radius:6px;border:3px solid #fff;box-shadow:0 12px 22px -12px rgba(60,0,15,.55);transform:rotate(4deg);transition:transform .25s}
+.ccard.ak:hover .akcert{transform:rotate(0) translateY(-4px)}
 .ccard.cam{grid-column:span 8;cursor:default}
 .ccard.cam:hover{transform:none;box-shadow:none}
 .cam-top{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:flex-end}
@@ -678,12 +681,16 @@ img{height:auto}
         </div>
         <p class="c2lab"><span class="en">In red: 200 or more, which Cambridge places at C2 level. Scale from 160 to 210.</span><span class="es">En rojo: 200 o más, que Cambridge sitúa en nivel C2. Escala de 160 a 210.</span></p>
       </article>
-      <article class="ccard ak">
-        <img class="cthumb" src="assets/img/akademia.jpg" alt="Akademia Future Builders, Fundación Innovación Bankinter" width="800" height="515" loading="lazy">
+      <button type="button" class="ccard ak" data-lb="assets/img/akademia-group.jpg|assets/img/cert-akademia.jpg" data-lbnav>
+        <span class="akpics">
+          <img class="cthumb" src="assets/img/th-akademia-group.jpg" alt="Akademia Future Builders cohort at Fundación Innovación Bankinter" width="800" height="515" loading="lazy">
+          <img class="akcert" src="assets/img/th-akademia-cert.jpg" alt="Akademia Future Builders certificate, Andrea Gómez Lozano" width="320" height="226" loading="lazy">
+        </span>
         <span class="iss">Fundación Innovación Bankinter, 2026</span>
         <h3>Akademia Future Builders</h3>
         <span style="font-size:.9rem;color:var(--muted)"><span class="en">Selected after an application and a personal interview for this fully funded programme on the changes reshaping society, from AI to energy and synthetic biology, with live sessions led by experts and innovative companies.</span><span class="es">Seleccionada tras candidatura y entrevista personal para este programa becado sobre las transformaciones que están cambiando la sociedad, de la IA a la energía o la biología sintética, con sesiones en directo con expertos y empresas innovadoras.</span></span>
-      </article>
+        <span class="open"><span class="en">View photo and certificate</span><span class="es">Ver foto y certificado</span></span>
+      </button>
       <button type="button" class="ccard" data-lb="assets/img/cert-claude.jpg">
         <img class="cthumb" src="assets/img/th-claude.jpg" alt="Claude Code in Action certificate" width="800" height="515" loading="lazy">
         <span class="iss">Anthropic Academy, <span class="en">Mar 2026</span><span class="es">mar 2026</span></span>
@@ -1196,7 +1203,7 @@ img{height:auto}
   lb.addEventListener('touchstart', function(e){ tsx = e.touches[0].clientX; }, {passive:true});
   lb.addEventListener('touchend', function(e){ if(tsx === null) return; var dx = e.changedTouches[0].clientX - tsx; if(Math.abs(dx) > 50) lbStep(dx < 0 ? 1 : -1); tsx = null; });
   $$('[data-lb]').forEach(function(el){
-    el.addEventListener('click', function(){ var l = el.dataset.lb.split('|'); openLb(l, 0, [(el.querySelector('img') || {}).alt || ''], l.length > 1); });
+    el.addEventListener('click', function(){ var l = el.dataset.lb.split('|'), nav = el.hasAttribute('data-lbnav'); openLb(l, 0, nav ? $$('img', el).map(function(i){ return i.alt; }) : [(el.querySelector('img') || {}).alt || ''], l.length > 1 && !nav); });
   });
   document.addEventListener('keydown', function(e){
     if(lb.classList.contains('on')){ if(e.key === 'Escape') closeLb(); if(e.key === 'ArrowRight') lbStep(1); if(e.key === 'ArrowLeft') lbStep(-1); return; }
